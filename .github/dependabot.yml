@@ -38,13 +38,15 @@ updates:
       - "dependencies"
       - "type: chore"
     groups:
+      # Pydantic requires an exact pydantic-core version. Keep this family
+      # together and separate from the other Python updates so an upstream
+      # resolver mismatch cannot block unrelated upgrades. Never ignore core:
+      # doing so leaves stale pins when Pydantic itself is updated (#135).
+      pydantic-dependencies:
+        patterns:
+          - "pydantic"
+          - "pydantic-core"
+          - "pydantic-settings"
       python-dependencies:
         patterns:
           - "*"
-    ignore:
-      # Transitive pin of pydantic; pip-compile resolves it against pydantic's
-      # own constraint. Dependabot bumps it standalone without checking that
-      # constraint, which breaks --require-hashes installs (see #71/#74).
-      # Remove once pydantic itself releases a version compatible with the
-      # newer pydantic-core.
-      - dependency-name: "pydantic-core"
