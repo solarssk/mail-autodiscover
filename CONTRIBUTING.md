@@ -40,6 +40,8 @@ Docker image actually installs from, so the exact same versions and artifacts ge
 installed on every build instead of whatever happens to satisfy the `>=` bounds in
 `pyproject.toml` on a given day.
 
+Dependabot groups Pydantic, pydantic-core and pydantic-settings together, separately from other Python dependencies. Pydantic requires an exact core version; never update core independently or ignore it entirely. If Dependabot proposes an inconsistent pin, use the resolver rather than editing version strings or relaxing hash checks.
+
 Regenerate all five lockfiles after dependency updates (including Dependabot updates):
 
 ```bash
